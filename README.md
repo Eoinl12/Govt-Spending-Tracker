@@ -29,6 +29,9 @@ On the October 2026 data: **343** projects and programmes in the 2026 pipeline (
 - **Risk indicators, not accusations.** Flags show where costs grew; they're never presented as findings of waste or wrongdoing.
 - **Tested:** 40 pytest tests cover band parsing, cleaning, matching and cost comparison.
 
+## Live demo
+Runs on a snapshot of the public data from 26 Oct 2026 (`data/demo/`), so it works without downloading anything. Deploy your own on [Streamlit Community Cloud](https://share.streamlit.io): main file `dashboard/app.py`.
+
 ## Run it
 ```bash
 python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
@@ -36,7 +39,7 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 .venv/bin/streamlit run dashboard/app.py
 .venv/bin/python -m pytest tests
 ```
-`scripts/build_phase1.py --no-fetch` rebuilds from the raw files you already have.
+`scripts/build_phase1.py --no-fetch` rebuilds from the raw files you already have. Without a local build, the dashboard falls back to the demo snapshot.
 
 ## Data sources
 | dataset_id | Source |

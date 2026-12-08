@@ -20,12 +20,17 @@ BLUE_RAMP = ["#d6e6f8", "#8fb9ec", "#2a78d6", "#154a8a"]
 st.set_page_config(page_title="Irish public investment tracker", page_icon="📊", layout="wide")
 
 
+DEMO_DB_PATH = Path(__file__).resolve().parent.parent / "data" / "demo" / "govspend.duckdb"
+USING_DEMO = not Path(DB_PATH).exists() and DEMO_DB_PATH.exists()
+
+
 @st.cache_data(show_spinner=False)
 def load():
-    if not Path(DB_PATH).exists():
+    db_path = DEMO_DB_PATH if USING_DEMO else Path(DB_PATH)
+    if not db_path.exists():
         st.error("Database not found. Run `python scripts/build_phase1.py` first.")
         st.stop()
-    con = duckdb.connect(str(DB_PATH), read_only=True)
+    con = duckdb.connect(str(db_path), read_only=True)
     try:
         return (
             con.execute("select * from projects").df(),
@@ -106,6 +111,11 @@ if only_costed:
 
 # ------------------------------------------------------------------ header
 st.title("Irish public investment tracker")
+if USING_DEMO:
+    st.info(
+        "Demo snapshot: public data downloaded on 26 Oct 2026. "
+        "Run `python scripts/build_phase1.py` locally for the latest figures."
+    )
 st.caption(
     f"Source: gov.ie Investment Projects and Programmes Tracker / NDP Construction Pipeline · "
     f"{version}. Costs are published as **bands**, so every total below is an estimate."
