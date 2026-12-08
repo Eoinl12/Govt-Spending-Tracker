@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.DS_Store
+.env
+.env.*
+.claude/
+# Downloaded data is rebuilt by scripts/build_phase1.py
+data/raw/
+data/govspend.duckdb
