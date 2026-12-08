@@ -1,6 +1,8 @@
 # Ireland Government Spending Tracker
 
-[![tests](https://github.com/Eoinl12/Govt-Spending-Tracker/actions/workflows/tests.yml/badge.svg)](https://github.com/Eoinl12/Govt-Spending-Tracker/actions/workflows/tests.yml)
+[![tests](https://github.com/Eoinl12/Govt-Spending-Tracker/actions/workflows/tests.yml/badge.svg)](https://github.com/Eoinl12/Govt-Spending-Tracker/actions/workflows/tests.yml) [![Open in Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://eoinl12-govt-spending-tracker-dashboardapp-3uymyp.streamlit.app/)
+
+**[▶ Try the live demo](https://eoinl12-govt-spending-tracker-dashboardapp-3uymyp.streamlit.app/)**
 
 A data pipeline and dashboard that tracks Ireland's public investment projects, puts their costs in today's money, and flags projects whose cost grew faster than inflation between two versions of the government's own tracker.
 
@@ -30,7 +32,9 @@ On the October 2026 data: **343** projects and programmes in the 2026 pipeline (
 - **Tested:** 40 pytest tests cover band parsing, cleaning, matching and cost comparison.
 
 ## Live demo
-Runs on a snapshot of the public data from 26 Oct 2026 (`data/demo/`), so it works without downloading anything. Deploy your own on [Streamlit Community Cloud](https://share.streamlit.io): main file `dashboard/app.py`.
+**[eoinl12-govt-spending-tracker-dashboardapp-3uymyp.streamlit.app](https://eoinl12-govt-spending-tracker-dashboardapp-3uymyp.streamlit.app/)** (it may take ~30 seconds to wake up if nobody has opened it recently).
+
+The demo runs on a snapshot of the public data from 26 Oct 2026 (`data/demo/`), so it works without downloading anything. To deploy your own, use [Streamlit Community Cloud](https://share.streamlit.io): main file `dashboard/app.py`.
 
 ## Run it
 ```bash
