@@ -1,8 +1,12 @@
 # Ireland Government Spending Tracker
 
+[![tests](https://github.com/Eoinl12/Govt-Spending-Tracker/actions/workflows/tests.yml/badge.svg)](https://github.com/Eoinl12/Govt-Spending-Tracker/actions/workflows/tests.yml)
+
 A data pipeline and dashboard that tracks Ireland's public investment projects, puts their costs in today's money, and flags projects whose cost grew faster than inflation between two versions of the government's own tracker.
 
 **Python · DuckDB · pandas · Streamlit · Plotly · RapidFuzz · pytest**
+
+> **Status: work in progress.** Phase 1 (data pipeline, inflation adjustment, cross-version matching, dashboard) works end to end. Phase 2 (more risk indicators) is next. See [Roadmap](#roadmap).
 
 ![Dashboard overview](docs/screenshots/overview.png)
 
@@ -59,8 +63,18 @@ tests/         pytest suite
 data/reference manual_matches.csv (verified renames, with the basis for each)
 ```
 
-## Next
-Phase 2: more risk indicators (repeated slippage, projects that vanish between versions, stage regressions), all clearly labelled as indicators.
+## Roadmap
+- [x] Download and provenance layer (manifest, hashes, dated raw files)
+- [x] Clean both tracker versions into one projects table
+- [x] Three inflation deflators, chain-linked across CSO base changes
+- [x] Cross-version project matching (exact, fuzzy with guards, manual confirms)
+- [x] Cost growth vs inflation, flagged only when certain
+- [x] Streamlit dashboard + data-quality report
+- [ ] Risk indicators: repeated slippage, projects that vanish between versions, stage regressions
+- [ ] Hosted demo
+- [ ] Scheduled refresh when gov.ie publishes a new tracker version
+
+All flags are labelled **risk indicators, not findings of wrongdoing.**
 
 ---
 Built by **Eoin Lawless**. MIT licensed.
